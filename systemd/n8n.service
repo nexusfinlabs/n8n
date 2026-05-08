@@ -1,0 +1,19 @@
+[Unit]
+Description=n8n self-hosted (docker compose) en openclawd-vps
+Documentation=https://docs.n8n.io/hosting/
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/n8n
+EnvironmentFile=/opt/n8n/.env
+ExecStartPre=-/usr/bin/docker compose pull
+ExecStart=/usr/bin/docker compose up -d --remove-orphans
+ExecStop=/usr/bin/docker compose down
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target
